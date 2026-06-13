@@ -6,4 +6,16 @@ def lowest_common_ancestor(
     value1: int,
     value2: int,
 ) -> int:
-    raise NotImplementedError
+    current = root
+
+    while current is not None:
+        value = current.get_value()
+
+        if value1 < value and value2 < value:
+            current = current.get_left_child()
+        elif value1 > value and value2 > value:
+            current = current.get_right_child()
+        else:
+            return value
+
+    return None
